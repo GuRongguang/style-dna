@@ -1,0 +1,9 @@
+# 只发布技能本体：本地存档与构建链不入库
+_backup/
+_build/
+.workbuddy/
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
