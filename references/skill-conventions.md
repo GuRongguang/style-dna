@@ -52,7 +52,7 @@ Allowed properties are: name, description, license, allowed-tools, metadata, com
 ```text
 style-<id>/
 ├── SKILL.md
-├── Style.md
+├── style.md
 ├── reference.md
 ├── Writing-DNA.md
 ├── scripts/
@@ -64,13 +64,13 @@ style-<id>/
 装 `less-ai-tone` 的版本另加 `references/less-ai-tone.md`；不装的版本不要留空的 `references/` 目录。
 
 - `SKILL.md` 是唯一入口，别在目录里加 README、CHANGELOG、示例目录
-- 产物内引用一律写相对路径：`Style.md`、`reference.md`、`scripts/check_style.py`、`references/less-ai-tone.md`
+- 产物内引用一律写相对路径：`style.md`、`reference.md`、`scripts/check_style.py`、`references/less-ai-tone.md`
 - 不写 `../` 越出技能目录的路径
 - `LICENSE` 与 `NOTICE` 是许可义务，不是可选项。`NOTICE` 必须含 `Required Notice:` 开头的行
 
 ## 五、正文写法
 
-用祈使句，不用第二人称。写"先读 Style.md"，不写"你应该先读 Style.md"。
+用祈使句，不用第二人称。写"先读 style.md"，不写"你应该先读 style.md"。
 
 四段必须有：
 
@@ -101,7 +101,7 @@ style-<id>/
 - WorkBuddy / CodeBuddy：`~/.workbuddy/skills/style-<id>/`
 - Claude Code：`~/.claude/skills/style-<id>/`
 
-不确定宿主时先问用户，不要猜。目录已存在时不要静默覆盖，先比对旧 `Style.md` 与新稿再决定。
+不确定宿主时先问用户，不要猜。目录已存在时不要静默覆盖，先比对旧 `style.md` 与新稿再决定。
 
 写入后当前会话的技能列表不会热更新，要提示用户重开会话才会出现。
 

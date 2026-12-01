@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""统计句长、分句长、段长、标点密度，并与 Style.md 的指标卡比对。
+"""统计句长、分句长、段长、标点密度，并与 style.md 的指标卡比对。
 
 用法
     python check_style.py 稿子.md                     只量，不比对
-    python check_style.py 稿子.md --style Style.md     量并和目标值比对
+    python check_style.py 稿子.md --style style.md     量并和目标值比对
     python check_style.py --corpus 语料目录/           合并整个目录再量
     python check_style.py --chars 稿子.md              只输出字符数
-    python check_style.py 稿子.md --style Style.md --json
+    python check_style.py 稿子.md --style style.md --json
 
 口径（与 references/l1-rubric.md 一致）
     句    以 。？！ 为界
@@ -158,7 +158,7 @@ def measure(raw):
 
 
 def parse_targets(style_path):
-    """从 Style.md 的 <!-- metrics --> 块里取目标值。"""
+    """从 style.md 的 <!-- metrics --> 块里取目标值。"""
     txt = read_text(style_path)
     m = re.search(r"<!--\s*metrics(.*?)-->", txt, re.S)
     if not m:
@@ -208,7 +208,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path", nargs="?", help="待测文本")
     ap.add_argument("--corpus", help="合并整个目录后统计")
-    ap.add_argument("--style", help="Style.md，读取指标卡做比对")
+    ap.add_argument("--style", help="style.md，读取指标卡做比对")
     ap.add_argument("--chars", action="store_true", help="只输出字符数")
     ap.add_argument("--json", action="store_true", help="输出 JSON")
     ap.add_argument("--strict", action="store_true", help="有 FAIL 时返回码 1")

@@ -28,7 +28,7 @@
 
 ## 写作前必读
 
-1. 读 `Style.md`：规则、适用文体、目标值与指标卡。
+1. 读 `style.md`：规则、适用文体、目标值与指标卡。
 2. 读 `reference.md`：先读本次文体那一块的 C 区文段，逐段读完；再扫 A/B/D/E。
 
 上面列的文件缺任一份时，停止写作并说明文件缺失，不要凭记忆硬写。
@@ -41,7 +41,7 @@
 按《先判断文体》的四步，确认目标文体在表内，或选好最接近的一档。
 
 ### 第 2 步 按文风直接写
-读 `Style.md` 的规则与目标值、`reference.md` 里该文体的 C 区文段，直接按他的句法写。初稿通常不合格，按《测量回路》调，先分句后句子。
+读 `style.md` 的规则与目标值、`reference.md` 里该文体的 C 区文段，直接按他的句法写。初稿通常不合格，按《测量回路》调，先分句后句子。
 
 ### 第 3 步 最后清 AI 痕迹
 按 `references/less-ai-tone.md` 的白名单逐条检查，只改命中的句子，不动文章框架。
@@ -51,23 +51,23 @@
 ## 取舍顺序
 
 1. 用户本次的明确指令（题材、长度、平台、语言、人称）
-2. `Style.md` 中标注为高频的规则与指标卡目标值
+2. `style.md` 中标注为高频的规则与指标卡目标值
 3. `reference.md` 中本次文体的 C 区文段
 4. `reference.md` 的 A/B/D/E 与缺口类推
-5. `references/less-ai-tone.md`——第 3 步的清理规则；与 `Style.md` 冲突时以 `Style.md` 为准
+5. `references/less-ai-tone.md`——第 3 步的清理规则；与 `style.md` 冲突时以 `style.md` 为准
 
-单条样本不足以推翻统计规则。三条以上样本一致、而 `Style.md` 未收录时，按样本写，并在回复末尾提示可以回填 `Style.md`。
+单条样本不足以推翻统计规则。三条以上样本一致、而 `style.md` 未收录时，按样本写，并在回复末尾提示可以回填 `style.md`。
 
 ## 缺口怎么办：按样本类推
 
-`Style.md` 与 `reference.md` 都没写到的情形，先按 `reference.md` 里同类语境的做法类推——同文体、同位置（开句、收句、转折、举例）的段落怎么走，就照着走。
+`style.md` 与 `reference.md` 都没写到的情形，先按 `reference.md` 里同类语境的做法类推——同文体、同位置（开句、收句、转折、举例）的段落怎么走，就照着走。
 
 推不出来才按普通中文书面语写。类推过的要在回复末尾说明推的是哪一条。
 
 ## 测量回路（写两遍，量三次）
 
 ```bash
-python scripts/check_style.py 成稿.txt --style Style.md
+python scripts/check_style.py 成稿.txt --style style.md
 ```
 
 | 时机 | 动作 | 不达标怎么办 |
@@ -91,10 +91,10 @@ python scripts/check_style.py 成稿.txt --style Style.md
 
 照做，不要凭感觉：
 
-1. 跑 `python scripts/check_style.py 成稿.txt --style Style.md`，把偏差表贴在回复里。分句长三项任一 FAIL，先改分句。
+1. 跑 `python scripts/check_style.py 成稿.txt --style style.md`，把偏差表贴在回复里。分句长三项任一 FAIL，先改分句。
 2. 反面清单逐条搜：把清单里的词和句式当搜索串，命中一处改一处。
 3. 引号逐个过：把全文引号内容抄出来，问「这个词在这里是不是被拆穿的对象」，不是就删引号。
-4. 段落形态：数单句成段的段数、最长段与最短段的字数，对照 `Style.md` 的段长分布。
+4. 段落形态：数单句成段的段数、最长段与最短段的字数，对照 `style.md` 的段长分布。
 5. 文体核对：成稿文体是否等于上面选定的那一档，有没有中途跑成另一种。
 6. 内容保真：有没有把 `reference.md` 里的具体事实、数字、案例带进新稿。
 7. 可替换性抽检：抽 5 句，问「换给另一位作者是否违和」，违和才算过关。
@@ -104,7 +104,7 @@ python scripts/check_style.py 成稿.txt --style Style.md
 
 | 文件 | 作用 | 何时读 |
 | - | - | - |
-| `Style.md` | 语言规则、目标值与指标卡 | 每次写作前 |
+| `style.md` | 语言规则、目标值与指标卡 | 每次写作前 |
 | `reference.md` | 语感样本，C 区按文体分块 | 每次写作前 |
 | `scripts/check_style.py` | 测量回路 | 试写后、初稿后、定稿前 |
 | `Writing-DNA.md` | 便携卡，整段粘到装不了技能的地方 | 本技能内部不读 |

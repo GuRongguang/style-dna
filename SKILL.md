@@ -1,6 +1,6 @@
 ---
 name: style-dna
-description: 把一位中文作者的历史文章蒸馏成只含语言层的独立写作技能：产出 Style.md 规则与指标卡、按文体分块的 reference.md 语感样本、测量脚本，以及可直接安装的写作技能；写作顺序为先按文风写、最后清一遍 AI 痕迹。当用户想复刻某位作者的文风、语感、句式、用词和分句节奏时使用；用户说「做一个 XX 风格的技能」「按 XX 的语感写」「把文章蒸馏成文风技能」时使用。
+description: 把一位中文作者的历史文章蒸馏成只含语言层的独立写作技能：产出 style.md 规则与指标卡、按文体分块的 reference.md 语感样本、测量脚本，以及可直接安装的写作技能；写作顺序为先按文风写、最后清一遍 AI 痕迹。当用户想复刻某位作者的文风、语感、句式、用词和分句节奏时使用；用户说「做一个 XX 风格的技能」「按 XX 的语感写」「把文章蒸馏成文风技能」时使用。
 agent_created: true
 license: PolyForm-Noncommercial-1.0.0
 ---
@@ -34,7 +34,7 @@ license: PolyForm-Noncommercial-1.0.0
 ```text
 style-<id>/
 ├── SKILL.md                  # 何时用、文体判断、写作顺序、自检
-├── Style.md                  # 规则：词、句、分句、段内节奏、标点、反面清单、适用文体、指标卡
+├── style.md                  # 规则：词、句、分句、段内节奏、标点、反面清单、适用文体、指标卡
 ├── reference.md              # 样本：孤立句 + 按文体分块的连续文段
 ├── Writing-DNA.md            # 便携卡：整段粘到装不了技能的地方
 ├── scripts/
@@ -45,7 +45,7 @@ style-<id>/
 └── NOTICE
 ```
 
-分工是硬的：`Style.md` 给可判定的规则与目标值，`reference.md` 给不可判定的语感，`scripts/check_style.py` 给偏差，`SKILL.md` 给使用顺序。少任何一份，产物都会退化成"模仿腔"。
+分工是硬的：`style.md` 给可判定的规则与目标值，`reference.md` 给不可判定的语感，`scripts/check_style.py` 给偏差，`SKILL.md` 给使用顺序。少任何一份，产物都会退化成"模仿腔"。
 
 `Writing-DNA.md` 是例外：它不是给技能内部读的，是给外部搬运的，技能里明写不读它。这样它就不会变成第三份必读物。
 
@@ -53,7 +53,7 @@ style-<id>/
 
 `LICENSE` 与 `NOTICE` 必须随产物落地。产物内嵌的 `less-ai-tone` 与规则文件沿用 PolyForm Noncommercial 1.0.0，缺了这两份，分发即违约。
 
-篇幅与配额不写在这里：`Style.md` 的字数要求见 `assets/Style.md` 文件头，`reference.md` 的配额见 `assets/reference.md`。数字只写一处。
+篇幅与配额不写在这里：`style.md` 的字数要求见 `assets/style.md` 文件头，`reference.md` 的配额见 `assets/reference.md`。数字只写一处。
 
 ## 四、蒸馏流程
 
@@ -70,7 +70,7 @@ style-<id>/
 
 拿到之后清点四件事：篇数 N、时间跨度、体裁分布、单篇平均字数。确认三件事：是否单一作者、语料是否同一时期、有没有大量转述他人原话。
 
-**体裁分布要按文体分开记篇数**，例如"讲演 6、政论 5、哲学论文 3、党内指示 2"。这张表后面要走两步：`Style.md` 的「适用文体」一节，和 `reference.md` 的 C 区配额。
+**体裁分布要按文体分开记篇数**，例如"讲演 6、政论 5、哲学论文 3、党内指示 2"。这张表后面要走两步：`style.md` 的「适用文体」一节，和 `reference.md` 的 C 区配额。
 
 这些数字只记在对话里，不落盘（指标卡除外）。
 
@@ -92,9 +92,9 @@ python scripts/check_style.py --corpus <语料目录>
 
 统计结果不落盘，直接进 Step 3。
 
-### Step 3 写 `Style.md`
+### Step 3 写 `style.md`
 
-复制 `assets/Style.md`，逐节填，不增删章节。九节：一句话总纲、适用文体与语体分布、词汇、句子、段落内节奏、标点与格式、反面清单、置信度与盲区、指标卡。
+复制 `assets/style.md`，逐节填，不增删章节。九节：一句话总纲、适用文体与语体分布、词汇、句子、段落内节奏、标点与格式、反面清单、置信度与盲区、指标卡。
 
 - 首屏必须写「基于 N 篇 + 置信度」，分档见 `references/l1-rubric.md`
 - 「适用文体」一节按 Step 1 的体裁表分行，每行写清"与该作者其他文体差在哪"。这一节是产物判断"这次请求能不能用"的唯一依据，不能空着，也不能只写文体名
@@ -129,9 +129,9 @@ python scripts/check_reference.py reference.md --strict
 
 ### Step 5 生成产物技能并落地
 
-1. 复制 `assets/product-skill.md`，替换 `{{id}}` 与 `{{作者名}}`，并按 `Style.md` 的「适用文体」一节把产物的文体清单填全
+1. 复制 `assets/product-skill.md`，替换 `{{id}}` 与 `{{作者名}}`，并按 `style.md` 的「适用文体」一节把产物的文体清单填全
 2. 按 `references/skill-conventions.md` 校验 frontmatter
-3. 建目录，写入 `SKILL.md`、`Style.md`、`reference.md`、`Writing-DNA.md`
+3. 建目录，写入 `SKILL.md`、`style.md`、`reference.md`、`Writing-DNA.md`
 4. 把本技能的 `scripts/check_style.py` 复制成产物的 `scripts/check_style.py`
 5. 把本技能的 `assets/less-ai-tone.md` 复制成产物的 `references/less-ai-tone.md`，产物 SKILL.md 的「写作顺序」保持原顺序：**先按文风写，最后清 AI 痕迹**
 6. 复制本技能的 `LICENSE` 与 `NOTICE` 到产物目录，两份都不能缺
@@ -153,33 +153,33 @@ python scripts/check_reference.py reference.md --strict
 
 - **把偶然修辞写成规则**：他只在一篇里用了三个比喻，不等于他爱用比喻。回到 3 篇法则。
 - **把题材词当风格词**：写 AI 的人高频出现"模型"，那是话题。换一个话题验证。
-- **只读 `Style.md` 不读 `reference.md`**：写出来的是"符合规则但没有语感"的文字，读着正确，读着不像。
+- **只读 `style.md` 不读 `reference.md`**：写出来的是"符合规则但没有语感"的文字，读着正确，读着不像。
 - **样本句搬成观点**：`reference.md` 里的句子是给人看句法与段落的，不是给新稿当素材的。
-- **`Style.md` 写太长**：超过篇幅要求就是没蒸馏干净，例证堆在规则里，规则反而不突出。
+- **`style.md` 写太长**：超过篇幅要求就是没蒸馏干净，例证堆在规则里，规则反而不突出。
 - **用形容词代替数据**：写"句子比较短"没有任何用；写"均 18 字、短句占 62%"才能执行。
 - **C 区只摘一段**：一种文体只给一个 250 字段落，写出来还是句子像、段落不像。段数是按篇数算出来的，不是按感觉取的。
 - **只对句长不对分句长**：把短句用逗号串起来，句长立刻达标，读起来还是碎的。分句长没动，就等于没改。
-- **忘了清理 AI 痕迹**：成稿不跑 `less-ai-tone`，前面蒸馏的特征会被通用 AI 写法盖掉一半。顺序是文风在前、清理在后，清完不要再按 `Style.md` 重写一遍。
+- **忘了清理 AI 痕迹**：成稿不跑 `less-ai-tone`，前面蒸馏的特征会被通用 AI 写法盖掉一半。顺序是文风在前、清理在后，清完不要再按 `style.md` 重写一遍。
 
 ## 七、验收
 
 蒸馏产物交付前逐条过：
 
-- [ ] `Style.md` 首屏有「基于 N 篇」与置信度档位，且与语料实况一致
-- [ ] `Style.md` 九节齐全，无增无删，无"待补"遗留
-- [ ] `Style.md` 正文（不含指标卡）在 `assets/Style.md` 文件头的篇幅区间内；超了砍例证，不减节
+- [ ] `style.md` 首屏有「基于 N 篇」与置信度档位，且与语料实况一致
+- [ ] `style.md` 九节齐全，无增无删，无"待补"遗留
+- [ ] `style.md` 正文（不含指标卡）在 `assets/style.md` 文件头的篇幅区间内；超了砍例证，不减节
 - [ ] 「适用文体」列出了 Step 1 清点的全部体裁与篇数，每行有句法差异描述
 - [ ] 每条规则要么有统计值，要么有篇数标注
 - [ ] 反面清单 ≥5 条，且不与该作者实际用法矛盾；清单里的词已进指标卡的「回避词」
 - [ ] 指标卡字段齐全，数字与正文一致（改一处必须改两处）
-- [ ] `python scripts/check_style.py --style Style.md` 在产物上跑得通，能输出偏差表
+- [ ] `python scripts/check_style.py --style style.md` 在产物上跑得通，能输出偏差表
 - [ ] `reference.md` 的 C 区按文体分块，`check_reference.py --strict` 全绿
 - [ ] `reference.md` 的 A/B/D/E 条数在配额内
 - [ ] 产物的 `name` 与目录名一致，`description` 单行、无 `<>`
 - [ ] 产物文件齐全，`scripts/check_style.py` 在其中，三处内部引用顺手能打开
 - [ ] 产物目录含 `LICENSE` 与 `NOTICE`，`NOTICE` 两行齐全
 - [ ] 产物 `references/less-ai-tone.md` 在位，且产物 SKILL.md 的写作顺序是「先按文风写 → 最后去 AI 味」，两处措辞一致
-- [ ] 把 `Style.md` + `reference.md` 交给一个没读过该作者的人，写完能通过产物里的自检
+- [ ] 把 `style.md` + `reference.md` 交给一个没读过该作者的人，写完能通过产物里的自检
 
 最后一条是唯一的真验收。前面各条都是它的必要条件。
 
@@ -187,7 +187,7 @@ python scripts/check_reference.py reference.md --strict
 
 本技能改写自 `writing-dna-skill`（`https://github.com/larashero3-dotcom/writing-dna-skill`），只保留其 L1 语言层，产物形态由语料库目录改为独立技能。内嵌的去 AI 味规则同步自该仓库的 `lieflat-less-ai-tone`。
 
-写作顺序沿用原项目：先按 `Style.md` 写，最后用内嵌的 `less-ai-tone` 清一遍 AI 痕迹。另有两个工序变体作为独立技能并存——`style-dna-dehumanize`（不装去 AI 味）与 `style-dna-humanizefirst`（先写干净稿、最后套文风），不随本技能安装。
+写作顺序沿用原项目：先按 `style.md` 写，最后用内嵌的 `less-ai-tone` 清一遍 AI 痕迹。另有两个工序变体作为独立技能并存——`style-dna-dehumanize`（不装去 AI 味）与 `style-dna-humanizefirst`（先写干净稿、最后套文风），不随本技能安装。
 
 Required Notice: Copyright (c) 2026 larashero3-dotcom
 Modifications Copyright (c) 2026 GuRongguang
